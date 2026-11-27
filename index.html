@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UCS Solver: 8-Puzzle and Vacuum Cleaner</title>
+<link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+<div class="wrap">
+  <h1>Uniform-Cost Search (UCS)</h1>
+
+  <div class="tabs">
+    <button type="button" class="tab active" id="tabPuzzle" onclick="showGame('puzzle')">8-Puzzle</button>
+    <button type="button" class="tab" id="tabVacuum" onclick="showGame('vacuum')">Vacuum cleaner</button>
+  </div>
+
+  <div class="card" id="puzzlePanel">
+    <div class="boards">
+      <div>
+        <strong>Initial board</strong>
+        <div class="grid" id="initial"></div>
+      </div>
+      <div>
+        <strong>Goal board</strong>
+        <div class="grid" id="goal"></div>
+      </div>
+    </div>
+    <div class="hint">
+      Type a different number in each cell. Use 0 for the blank. 
+      Moving a tile costs the number on it.
+    </div>
+    <button type="button" onclick="onSolve()">Solve</button>
+    <div class="error"></div>
+  </div>
+
+  <div class="card" id="vacuumPanel" style="display:none">
+    <div class="option-row">
+      <strong>Number of squares</strong>
+      <select id="sizeSelect" onchange="buildVacuumInputs()">
+        <option value="2" selected>2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+        <option value="5">5</option>
+      </select>
+    </div>
+    <strong>Start</strong>
+    <div class="squares" id="vacuumBoard"></div>
+    <div class="costs">
+      <label>Cost of LEFT <input type="number" min="1" id="costLEFT" value="1"></label>
+      <label>Cost of RIGHT <input type="number" min="1" id="costRIGHT" value="1"></label>
+      <label>Cost of SUCK <input type="number" min="1" id="costSUCK" value="2"></label>
+    </div>
+    <div class="hint">
+      Set each square clean or dirty and choose where the robot starts. 
+      The goal is that every square is clean.
+    </div>
+    <button type="button" onclick="onSolve()">Solve</button>
+    <div class="error"></div>
+  </div>
+
+  <div class="card" id="result" style="display:none">
+    <div class="summary" id="summary"></div>
+    <div id="traceBox" style="display:none"></div>
+    <div class="steps" id="steps"></div>
+  </div>
+</div>
+
+<script src="scripts/ucs.js"></script>
+<script src="scripts/puzzle.js"></script>
+<script src="scripts/vacuum.js"></script>
+<script src="scripts/main.js"></script>
+</body>
+</html>
